@@ -1,0 +1,62 @@
+# Multimodal Emotion Recognition
+
+This project implements a Multimodal Emotion Recognition system using the Toronto Emotional Speech Set (TESS). It includes three distinct pipelines to classify emotions:
+1. **Speech Pipeline:** Uses audio features (Mel-spectrograms).
+2. **Text Pipeline:** Uses text features (transcripts from audio).
+3. **Fusion Pipeline:** Combines both speech and text representations.
+
+## Setup Instructions
+
+1. **Create and Activate a Virtual Environment (Recommended):**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+2. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Download the Dataset:**
+   We use the TESS dataset from Kaggle. Ensure you have your `kaggle.json` credentials configured.
+   ```bash
+   kaggle datasets download -d ejlok1/toronto-emotional-speech-set-tess
+   unzip toronto-emotional-speech-set-tess.zip -d data/
+   ```
+   *Note: This will place the TESS folders (e.g., `OAF_...` and `YAF_...`) inside the `data/` directory.*
+
+## Running the Models
+
+Each script requires you to specify the `--data_dir` argument pointing to the directory containing the dataset (e.g., `data`).
+
+### Speech Pipeline
+```bash
+python models/speech_pipeline/train.py --data_dir data
+python models/speech_pipeline/test.py --data_dir data
+```
+
+### Text Pipeline
+```bash
+python models/text_pipeline/train.py --data_dir data
+python models/text_pipeline/test.py --data_dir data
+```
+
+### Fusion Pipeline
+```bash
+python models/fusion_pipeline/train.py --data_dir data
+python models/fusion_pipeline/test.py --data_dir data
+```
+
+### Unified Runner (Alternative)
+You can also run all training and testing steps sequentially using the provided shell script:
+```bash
+chmod +x run_all.sh
+./run_all.sh
+```
+
+## Results
+Results including accuracy tables, confusion matrices, and t-SNE plots are stored in the `Results/` directory.
+
+## Report
+The final analysis and architecture decisions are documented in `Report.md`.
